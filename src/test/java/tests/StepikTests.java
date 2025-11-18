@@ -1,5 +1,6 @@
 package tests;
 
+import io.qameta.allure.Feature;
 import io.qameta.allure.Owner;
 import io.qameta.allure.Story;
 import org.junit.jupiter.api.DisplayName;
@@ -8,12 +9,13 @@ import org.junit.jupiter.api.Test;
 import pages.StepikMainPage;
 
 @Owner("Dina")
-@Story("Поиск информации о курсах на сайте Stepik")
+@Feature("Поиск информации на сайте Stepik")
 public class StepikTests extends BaseTest {
 
     StepikMainPage stepikMainPage = new StepikMainPage();
 
     @Test
+    @Story("Поиск информации о курсах")
     @DisplayName("Поиск курсов по 'Java' через каталог")
     @Tag("Smoke")
     public void findCoursesBySubjectNameInCatalogTest() {
@@ -28,6 +30,7 @@ public class StepikTests extends BaseTest {
     }
 
     @Test
+    @Story("Поиск информации о курсах")
     @DisplayName("Поиск курсов по 'Python' по цене, большей 100000")
     @Tag("Smoke")
     public void findCoursesBySubjectNameAndPriceTest() {
@@ -43,6 +46,7 @@ public class StepikTests extends BaseTest {
     }
 
     @Test
+    @Story("Просмотр популярных курсов")
     @DisplayName("Просмотр самых полпулярных курсов по 'Linux'")
     @Tag("Regress")
     public void findPopularCoursesBySubjectNameTest() {
@@ -56,7 +60,8 @@ public class StepikTests extends BaseTest {
     }
 
     @Test
-    @DisplayName("Просмотр информации о компании 'Computer Science Center', размещающей курсы на Stepik")
+    @Story("Просмотр информации об авторах курсов")
+    @DisplayName("Просмотр информации о компании, размещающей курсы на Stepik")
     @Tag("Regress")
     public void viewInfoAboutOrganizationThatOfferCoursesTest() {
         String organizationName = "Computer Science Center";
@@ -70,7 +75,8 @@ public class StepikTests extends BaseTest {
     }
 
     @Test
-    @DisplayName("Просмотр информации об авторе курсов")
+    @Story("Просмотр информации об авторах курсов")
+    @DisplayName("Просмотр информации об авторе")
     @Tag("Regress")
     public void viewInfoAboutCourseAuthorTest() {
         String authorName = "Влад Бурмистров";
